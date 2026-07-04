@@ -67,6 +67,131 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .titulo-caja h2 { color: var(--texto-suave); margin-top: 4px; }
 .titulo-caja p { margin-top: 24px; color: var(--texto-suave); }
 
+/* --- botones especiales --- */
+button.destacado { border-color: var(--acento); }
+button.destacado-jefe { border-color: var(--peligro); background: #4a2a35; }
+
+/* --- título --- */
+.titulo-logo { width: 120px; image-rendering: pixelated; opacity: 0.9; }
+.titulo-botones { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+.titulo-botones button { font-size: 1.1rem; padding: 14px; }
+
+/* --- intro --- */
+.intro-caja { max-width: 640px; margin: 10vh auto 0; text-align: center; }
+.intro-nombre input {
+  font: inherit; color: inherit; background: var(--panel);
+  border: 2px solid var(--borde); border-radius: 10px;
+  padding: 12px 16px; margin: 16px 8px; width: 220px; text-align: center;
+}
+.inicial-fila { display: flex; gap: 14px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.inicial-opcion {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 18px; min-width: 170px;
+}
+.inicial-opcion img { width: 96px; height: 96px; image-rendering: pixelated; }
+.inicial-opcion small { color: var(--texto-suave); }
+
+/* --- mapa --- */
+.mapa-cabecera, .zona-cabecera {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin-bottom: 12px; flex-wrap: wrap;
+}
+.mapa-sub, .zona-desc { color: var(--texto-suave); margin-top: 2px; }
+.mapa-party img { width: 40px; height: 40px; image-rendering: pixelated; }
+.mapa-party img.mini-ko { filter: grayscale(1) brightness(0.5); }
+.zona-dinero { font-weight: 700; color: var(--acento); }
+
+.mapa-lienzo {
+  position: relative;
+  height: 420px;
+  border-radius: 16px;
+  border: 3px solid var(--borde);
+  background:
+    radial-gradient(circle at 75% 20%, rgba(255, 203, 5, 0.15), transparent 40%),
+    radial-gradient(circle at 30% 75%, rgba(70, 167, 88, 0.25), transparent 45%),
+    radial-gradient(circle at 55% 45%, rgba(61, 125, 202, 0.25), transparent 40%),
+    linear-gradient(160deg, #24304f 0%, #1d2b3f 55%, #22402f 100%);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.mapa-nodo {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: none; padding: 6px;
+}
+.mapa-nodo .nodo-punto { font-size: 1.3rem; }
+.mapa-nodo .nodo-nombre {
+  background: rgba(20, 24, 40, 0.9);
+  border: 1px solid var(--borde);
+  padding: 2px 8px; border-radius: 8px; font-size: 0.8rem; white-space: nowrap;
+}
+.mapa-nodo:hover:not(:disabled) { background: none; transform: translate(-50%, -52%); }
+.mapa-nodo.actual .nodo-nombre { border-color: var(--acento); color: var(--acento); }
+.mapa-nodo.bloqueada { opacity: 0.55; cursor: not-allowed; }
+
+/* --- zona --- */
+.zona-acciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px; margin-bottom: 16px;
+}
+.zona-acciones button, .zona-entrenadores button {
+  display: flex; flex-direction: column; gap: 3px; text-align: left;
+}
+.zona-acciones small, .zona-entrenadores small { color: var(--texto-suave); }
+.zona-sub { margin: 12px 0 8px; color: var(--texto-suave); }
+.zona-entrenadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.zona-nav { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+
+/* --- listados (equipo, caja, pokédex, bolsa) --- */
+.listado h2 small { color: var(--texto-suave); font-weight: 400; font-size: 0.9rem; }
+.vacio, .ayuda { color: var(--texto-suave); margin: 12px 0; }
+
+.pk-tarjeta {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--panel); border: 2px solid var(--borde);
+  border-radius: 12px; padding: 10px 14px; margin: 8px 0;
+}
+.pk-tarjeta img { width: 64px; height: 64px; image-rendering: pixelated; }
+.pk-tarjeta.pk-ko img { filter: grayscale(1) brightness(0.6); }
+.pk-datos { flex: 1; min-width: 0; }
+.pk-fila { display: flex; gap: 10px; align-items: baseline; }
+.pk-datos .hp-barra { margin: 4px 0; max-width: 220px; }
+.pk-datos small { color: var(--texto-suave); }
+.pk-estado { font-size: 0.7rem; background: var(--panel-claro); padding: 1px 6px; border-radius: 4px; }
+.pk-acciones { display: flex; gap: 6px; flex-wrap: wrap; }
+.pk-acciones button { padding: 6px 10px; font-size: 0.85rem; }
+.pk-detalle {
+  background: var(--panel); border: 2px solid var(--acento-2);
+  border-radius: 12px; padding: 12px 16px; margin: 10px 0;
+}
+.pk-detalle ul { margin: 8px 0 0 20px; }
+
+.caja-grid, .dex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px; margin: 12px 0;
+}
+.caja-celda, .dex-celda {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: var(--panel); border: 2px solid var(--borde);
+  border-radius: 10px; padding: 8px 4px; font-size: 0.75rem; text-align: center;
+}
+.caja-celda img, .dex-celda img { width: 56px; height: 56px; image-rendering: pixelated; }
+.dex-celda.visto img { filter: brightness(0) opacity(0.75); }
+.dex-celda.nada { opacity: 0.4; }
+.dex-celda .dex-hueco { width: 56px; height: 56px; display: grid; place-items: center; color: var(--texto-suave); font-size: 1.4rem; }
+.dex-celda small { color: var(--texto-suave); }
+
+.bolsa-lista { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.bolsa-item { display: flex; flex-direction: column; gap: 3px; text-align: left; }
+.bolsa-item small { color: var(--texto-suave); }
+
 /* --- caja de diálogo compartida --- */
 .dialogo {
   position: absolute;
