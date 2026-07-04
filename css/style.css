@@ -1,0 +1,91 @@
+/* Estilos generales — Pokémon por Turnos: Región Auroria */
+
+:root {
+  --fondo: #1b1e2b;
+  --panel: #2a2f45;
+  --panel-claro: #3a4160;
+  --borde: #545d85;
+  --texto: #f2f4ff;
+  --texto-suave: #aab2d5;
+  --acento: #ffcb05;      /* amarillo pokémon */
+  --acento-2: #3d7dca;    /* azul pokémon */
+  --peligro: #e5484d;
+  --exito: #46a758;
+  --hp-alto: #46a758;
+  --hp-medio: #ffb224;
+  --hp-bajo: #e5484d;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+#app {
+  max-width: 960px;
+  min-height: 100vh;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  flex: 1;
+  padding: 16px;
+}
+
+.screen[hidden] { display: none; }
+
+h1, h2, h3 { font-weight: 700; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--panel-claro);
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: transform 0.06s ease, background 0.15s ease, border-color 0.15s ease;
+}
+button:hover:not(:disabled) { background: var(--borde); border-color: var(--acento); }
+button:active:not(:disabled) { transform: scale(0.97); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* --- pantalla de título provisional --- */
+.titulo-caja {
+  margin: 18vh auto 0;
+  text-align: center;
+  max-width: 480px;
+}
+.titulo-caja h1 { font-size: 2.4rem; color: var(--acento); text-shadow: 2px 2px 0 var(--acento-2); }
+.titulo-caja h2 { color: var(--texto-suave); margin-top: 4px; }
+.titulo-caja p { margin-top: 24px; color: var(--texto-suave); }
+
+/* --- caja de diálogo compartida --- */
+.dialogo {
+  position: absolute;
+  left: 16px; right: 16px; bottom: 16px;
+  background: var(--panel);
+  border: 3px solid var(--borde);
+  border-radius: 12px;
+  padding: 14px 18px;
+  min-height: 84px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  z-index: 50;
+}
+.dialogo[hidden] { display: none; }
+.dialogo-flecha {
+  position: absolute;
+  right: 14px; bottom: 8px;
+  animation: flecha 0.8s infinite alternate;
+  color: var(--acento);
+}
+@keyframes flecha { from { transform: translateY(0); } to { transform: translateY(4px); } }
+#dialogo-opciones { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }

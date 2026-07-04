@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon por Turnos — Región Auroria</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/battle.css">
+</head>
+<body>
+  <main id="app">
+    <!-- Cada pantalla es una sección; su módulo JS la rellena y el
+         ScreenManager decide cuál está visible. -->
+    <section id="screen-titulo" class="screen" hidden></section>
+    <section id="screen-intro" class="screen" hidden></section>
+    <section id="screen-mapa" class="screen" hidden></section>
+    <section id="screen-zona" class="screen" hidden></section>
+    <section id="screen-combate" class="screen" hidden></section>
+    <section id="screen-equipo" class="screen" hidden></section>
+    <section id="screen-caja" class="screen" hidden></section>
+    <section id="screen-pokedex" class="screen" hidden></section>
+    <section id="screen-bolsa" class="screen" hidden></section>
+    <!-- Caja de diálogo superpuesta, compartida por todas las pantallas -->
+    <div id="dialogo" class="dialogo" hidden>
+      <p id="dialogo-texto"></p>
+      <div id="dialogo-opciones"></div>
+      <span id="dialogo-flecha" class="dialogo-flecha" hidden>▼</span>
+    </div>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
