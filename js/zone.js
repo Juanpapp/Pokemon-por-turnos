@@ -35,6 +35,7 @@ export async function lanzarCombate(rival, opciones = {}) {
     registrarVisto(pkm.especie);
   }
   const combate = new Combate({ party: estado.party, rival, bolsa: estado.bolsa });
+  window.debugCombate = combate; // usado por la barra de trucos (?debug=story)
   const resultado = await correrCombate(combate);
 
   const mensajes = aplicarResultadoCombate(resultado);
@@ -83,6 +84,23 @@ export async function correrScript(script) {
         if (res.tipo !== "victoria") return false;
         break;
       }
+      case "salvaje": {
+        // Combate contra un Pokémon especial (capturable). Perder o huir
+        // deja el evento pendiente para reintentarlo.
+        const res = await lanzarCombate({
+          tipo: "salvaje", pokemon: crearPokemon(paso.especie, paso.nivel),
+        });
+        if (res.tipo === "derrota" || res.tipo === "huida") return false;
+        break;
+      }
+      case "regaloInicial": {
+        // Entrega uno de los dos iniciales que no elegiste (n = 0 o 1).
+        const restantes = [1, 4, 7].filter((i) => i !== estado.flags["inicial"]);
+        const especie = restantes[paso.n] ?? restantes[0];
+        const destino = regalarPokemon(especie, paso.nivel || 20);
+        await decir(`¡Recibiste un ${POKEDEX[especie].nombre}! ${destino === "caja" ? "(fue a la caja del PC)" : ""}`.trim());
+        break;
+      }
       case "regalo":
         agregarObjeto(paso.item, paso.n || 1);
         await decir(`¡Recibiste ${paso.n || 1} × ${ITEMS[paso.item].nombre}!`);
@@ -108,16 +126,21 @@ export async function correrScript(script) {
 
 // ------------------------------------------------------------ render zona
 
+function requisitoCumplido(req) {
+  if (!req) return true;
+  if (req.flag && !tieneFlag(req.flag)) return false;
+  if (req.capturados && estado.pokedex.capturados.length < req.capturados) return false;
+  return true;
+}
+
 function eventoPendiente(zona) {
   return zona.eventos.find(
-    (e) => !tieneFlag(`evento-${e.id}`) &&
-      (!e.requiere || tieneFlag(e.requiere.flag)),
+    (e) => !tieneFlag(`evento-${e.id}`) && requisitoCumplido(e.requiere),
   );
 }
 
 function jefePendiente(zona) {
-  return zona.jefe && !tieneFlag(zona.jefe.flag) &&
-    (!zona.jefe.requiere || tieneFlag(zona.jefe.requiere.flag))
+  return zona.jefe && !tieneFlag(zona.jefe.flag) && requisitoCumplido(zona.jefe.requiere)
     ? zona.jefe : null;
 }
 

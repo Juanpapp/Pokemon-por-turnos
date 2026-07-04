@@ -195,10 +195,50 @@ if (debug === "battle") {
   ir("titulo");
 }
 
-// utilidades de consola para pruebas
+// ------------------------------------------------- utilidades de depuración
+
 if (debug !== null) {
   window.debugEstado = () => estado;
-  window.debugGanar = () => { // debilita al rival activo en un combate en curso
-    console.log("usa los botones; ver README para más trucos");
+  window.debugCobertura = async () => {
+    const { cobertura } = await import("./validate.js");
+    const c = await cobertura();
+    console.log(`Especies obtenibles: ${c.total}/151`, c.faltan.length ? `FALTAN: ${c.faltan}` : "✓");
+    return c;
   };
+}
+
+// ?debug=story: barra de trucos para recorrer la campaña rápido
+if (debug === "story") {
+  const barra = document.createElement("div");
+  barra.className = "debug-barra";
+  barra.innerHTML = `
+    <button id="dbg-niveles">+10 niveles</button>
+    <button id="dbg-curar">Curar equipo</button>
+    <button id="dbg-dinero">+5000 ₽</button>
+    <button id="dbg-balls">+10 ultraballs</button>
+    <button id="dbg-ko">Debilitar rival</button>`;
+  document.body.appendChild(barra);
+  const conEstado = (fn) => () => { if (estado) { fn(); guardar(); } };
+  barra.querySelector("#dbg-niveles").addEventListener("click", conEstado(async () => {
+    const { ganarExp } = await import("./pokemon.js");
+    const { expParaNivel } = await import("./formulas.js");
+    for (const p of estado.party) {
+      ganarExp(p, expParaNivel(Math.min(100, p.nivel + 10)) - p.exp);
+      p.hpActual = p.hpMax;
+    }
+    console.log("party:", estado.party.map((p) => `${p.especie} nv${p.nivel}`).join(", "));
+  }));
+  barra.querySelector("#dbg-curar").addEventListener("click", conEstado(() => curarEquipo()));
+  barra.querySelector("#dbg-dinero").addEventListener("click", conEstado(() => { estado.dinero += 5000; }));
+  barra.querySelector("#dbg-balls").addEventListener("click", conEstado(() => {
+    estado.bolsa.ultraball = (estado.bolsa.ultraball || 0) + 10;
+  }));
+  barra.querySelector("#dbg-ko").addEventListener("click", () => {
+    // pone a 1 PS a todo el equipo rival del combate en curso
+    const combate = window.debugCombate;
+    if (combate && combate.pendiente.tipo !== "fin") {
+      for (const p of combate.equipoRival) if (p.hpActual > 0) p.hpActual = 1;
+      console.log("equipo rival a 1 PS");
+    }
+  });
 }

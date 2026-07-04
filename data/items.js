@@ -45,6 +45,6 @@ export const ITEMS = {
                      descripcion: "Hace evolucionar a ciertos Pokémon." },
   "piedra-hoja":   { id: "piedra-hoja",   nombre: "Piedra Hoja",   precio: 2100, tipo: "piedra",
                      descripcion: "Hace evolucionar a ciertos Pokémon." },
-  "piedra-lunar":  { id: "piedra-lunar",  nombre: "Piedra Lunar",  precio: null, tipo: "piedra",
+  "piedra-lunar":  { id: "piedra-lunar",  nombre: "Piedra Lunar",  precio: 3000, tipo: "piedra",
                      descripcion: "Una piedra misteriosa que hace evolucionar a ciertos Pokémon." },
 };

@@ -67,6 +67,14 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .titulo-caja h2 { color: var(--texto-suave); margin-top: 4px; }
 .titulo-caja p { margin-top: 24px; color: var(--texto-suave); }
 
+/* --- barra de trucos (?debug=story) --- */
+.debug-barra {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px; padding: 6px;
+  background: rgba(0,0,0,0.7); border-radius: 0 0 10px 10px; z-index: 99;
+}
+.debug-barra button { padding: 4px 10px; font-size: 0.8rem; }
+
 /* --- botones especiales --- */
 button.destacado { border-color: var(--acento); }
 button.destacado-jefe { border-color: var(--peligro); background: #4a2a35; }

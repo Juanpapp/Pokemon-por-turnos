@@ -89,3 +89,35 @@ export function validarDatos() {
 
   return errores;
 }
+
+/**
+ * Auditoría de cobertura: ¿son obtenibles las 151 especies?
+ * Fuentes: salvajes de zona, eventos (regalos y combates salvajes),
+ * los 3 iniciales, y el cierre por evoluciones.
+ */
+export async function cobertura() {
+  const { ZONAS } = await import("../data/campaign.js");
+  const obtenibles = new Set([1, 4, 7]); // iniciales (elegido + regalados)
+
+  const recorrerScript = (script) => {
+    for (const paso of script || []) {
+      if (paso.t === "regaloPokemon" || paso.t === "salvaje") obtenibles.add(paso.especie);
+    }
+  };
+  for (const zona of Object.values(ZONAS)) {
+    for (const w of zona.salvajes) obtenibles.add(w.especie);
+    for (const e of zona.eventos) recorrerScript(e.script);
+  }
+  // cierre por evoluciones
+  let cambio = true;
+  while (cambio) {
+    cambio = false;
+    for (const id of [...obtenibles]) {
+      for (const evo of POKEDEX[id].evoluciones) {
+        if (!obtenibles.has(evo.a)) { obtenibles.add(evo.a); cambio = true; }
+      }
+    }
+  }
+  const faltan = Object.keys(POKEDEX).map(Number).filter((id) => !obtenibles.has(id));
+  return { total: obtenibles.size, faltan };
+}
