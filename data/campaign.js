@@ -627,7 +627,8 @@ export const ZONAS = {
       ia: "lista",
       dialogoAntes: "La piedrecita en persona. ¿Sabes por qué odio la luz? Porque elige a quién iluminar. Mi eclipse, en cambio, nos hará a todos iguales: iguales bajo la nada. Cuatro Fragmentos no te salvarán del anochecer, muchacho.",
       dialogoDespues: "…Mi eclipse… mi obra de toda una vida… ¿deshecha por un niño con una Pokédex? Ígnar… viejo maestro… ¿esto era la luz que decías? …Llévate la torre. Llévatelo todo. El amanecer… siempre fue más fuerte que yo.",
-      equipo: [p(94, 40), p(112, 41), p(130, 41), p(65, 42), p(59, 43), p(150, 45)],
+      // Mewtwo va "contenido": es un prototipo inestable (nivel 41).
+      equipo: [p(94, 38), p(112, 39), p(130, 39), p(110, 39), p(59, 40), p(150, 41)],
       premio: 10000,
     },
     servicios: { centro: true, tienda: ["ultraball", "hiperpocion", "curatotal", "revivir", "piedra-lunar"] },
