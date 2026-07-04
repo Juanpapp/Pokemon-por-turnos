@@ -402,6 +402,29 @@ def main():
         sys.exit(1)
     print("Validaciones OK.")
 
+    # --- sprites locales (frente y espalda de las 151 especies)
+    sprites_base = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon"
+    destino = os.path.join(ROOT, "assets", "sprites")
+    os.makedirs(os.path.join(destino, "back"), exist_ok=True)
+    pendientes = []
+    for i in range(1, 152):
+        pendientes.append((f"{sprites_base}/{i}.png", os.path.join(destino, f"{i}.png")))
+        pendientes.append((f"{sprites_base}/back/{i}.png", os.path.join(destino, "back", f"{i}.png")))
+    pendientes = [(u, d) for u, d in pendientes if not os.path.exists(d)]
+    if pendientes:
+        print(f"Descargando {len(pendientes)} sprites…")
+
+        def bajar(par):
+            url, dest = par
+            r = session.get(url, timeout=60, verify=CA)
+            r.raise_for_status()
+            with open(dest, "wb") as f:
+                f.write(r.content)
+
+        with ThreadPoolExecutor(12) as ex:
+            list(ex.map(bajar, pendientes))
+    print("Sprites OK.")
+
 
 if __name__ == "__main__":
     main()
